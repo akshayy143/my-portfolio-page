@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description"
+        content="Akshay Kumar — Data Science student at IIT Madras, ML Engineer, AI/LLM developer and full-stack builder." />
+    <meta name="keywords"
+        content="Akshay Kumar, Machine Learning Engineer, Data Science, IIT Madras, LLM, RAG, LangChain, GenAI, Portfolio" />
+    <meta name="author" content="Akshay Kumar" />
+
+    <title>Akshay Kumar | AI & ML Engineer</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        ink: "#07111f",
+                        surface: "#0b1728",
+                        electric: "#7c5cff",
+                        cyan: "#29d7ff",
+                        rose: "#ff5c93",
+                        sunrise: "#ffb86b"
+                    },
+                    fontFamily: {
+                        display: ["Space Grotesk", "sans-serif"],
+                        body: ["DM Sans", "sans-serif"],
+                        mono: ["DM Mono", "monospace"]
+                    },
+                    animation: {
+                        float: "float 7s ease-in-out infinite",
+                        "float-slow": "float 10s ease-in-out infinite",
+                        pulseGlow: "pulseGlow 3s ease-in-out infinite",
+                        marquee: "marquee 28s linear infinite",
+                        reveal: "reveal 0.8s ease forwards"
+                    },
+                    keyframes: {
+                        float: {
+                            "0%, 100%": { transform: "translateY(0px) translateX(0px)" },
+                            "50%": { transform: "translateY(-18px) translateX(8px)" }
+                        },
+                        pulseGlow: {
+                            "0%, 100%": { opacity: "0.45", transform: "scale(1)" },
+                            "50%": { opacity: "0.9", transform: "scale(1.08)" }
+                        },
+                        marquee: {
+                            from: { transform: "translateX(0)" },
+                            to: { transform: "translateX(-50%)" }
+                        },
+                        reveal: {
+                            from: { opacity: "0", transform: "translateY(34px)" },
+                            to: { opacity: "1", transform: "translateY(0)" }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --bg-2: #eff6ff;
+            --text: #0f172a;
+            --muted: #526174;
+            --line: rgba(15, 23, 42, 0.10);
+            --panel: rgba(255, 255, 255, 0.72);
+            --panel-solid: #ffffff;
+            --header: rgba(248, 250, 252, 0.75);
+            --grid: rgba(41, 215, 255, 0.13);
+            --shadow: rgba(23, 41, 75, 0.14);
+        }
+
+        html.dark {
+            --bg: #07111f;
+            --bg-2: #0a1730;
+            --text: #f4f7ff;
+            --muted: #a5b2c8;
+            --line: rgba(186, 210, 255, 0.13);
+            --panel: rgba(11, 23, 40, 0.68);
+            --panel-solid: #0d1b30;
+            --header: rgba(7, 17, 31, 0.68);
+            --grid: rgba(100, 196, 255, 0.11);
+            --shadow: rgba(0, 0, 0, 0.32);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            overflow-x: hidden;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 8% 8%, rgba(124, 92, 255, 0.18), transparent 31rem),
+                radial-gradient(circle at 90% 18%, rgba(41, 215, 255, 0.12), transparent 29rem),
+                radial-gradient(circle at 50% 90%, rgba(255, 92, 147, 0.09), transparent 30rem),
+                var(--bg);
+            font-family: "DM Sans", sans-serif;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -2;
+            opacity: 0.58;
+            background-image:
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 54px 54px;
+            mask-image: linear-gradient(to bottom, black, transparent 80%);
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(7, 17, 31, 0.06) 55%,
+                var(--bg) 100%
+            );
+        }
+
+        ::selection {
+            color: #ffffff;
+            background: #7c5cff;
+        }
+
+        .display-font {
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .mono-font {
+            font-family: "DM Mono", monospace;
+        }
+
+        .glass {
+            border: 1px solid var(--line);
+            background: var(--panel);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .section-shell {
+            border-top: 1px solid var(--line);
+        }
+
+        .nav-link {
+            color: var(--muted);
+            transition: color 0.25s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text);
+        }
+
+        .nav-link.active::after {
+            content: "";
+            display: block;
+            height: 2px;
+            width: 100%;
+            margin-top: 5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #7c5cff, #29d7ff);
+        }
+
+        .hero-name {
+            background: linear-gradient(110deg, var(--text) 20%, #9bdfff 50%, #a38bff 75%, var(--text) 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 8s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 220% center;
+            }
+        }
+
+        .btn-primary {
+            color: #ffffff;
+            background: linear-gradient(110deg, #6d4ff6, #875dff 48%, #25c8f2);
+            box-shadow: 0 12px 34px rgba(100, 82, 255, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.08);
+            box-shadow: 0 18px 42px rgba(100, 82, 255, 0.42);
+        }
+
+        .btn-outline {
+            color: var(--text);
+            border: 1px solid var(--line);
+            background: var(--panel);
+            transition: transform 0.25s ease, background 0.25s ease, border 0.25s ease;
+        }
+
+        .btn-outline:hover {
+            transform: translateY(-3px);
+            border-color: rgba(124, 92, 255, 0.56);
+            background: rgba(124, 92, 255, 0.10);
+        }
+
+        .portrait-ring {
+            background: conic-gradient(
+                from 180deg,
+                #29d7ff,
+                #7c5cff,
+                #ff5c93,
+                #ffb86b,
+                #29d7ff
+            );
+            padding: 3px;
+            box-shadow: 0 0 70px rgba(77, 153, 255, 0.28);
+        }
+
+        .portrait-ring-inner {
+            background: var(--panel-solid);
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            box-shadow: 0 16px 46px var(--shadow);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-9px);
+            border-color: rgba(92, 175, 255, 0.45);
+            box-shadow: 0 26px 60px var(--shadow);
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.08);
+        }
+
+        .project-image {
+            transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .project-overlay {
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(5, 12, 24, 0.12) 30%,
+                rgba(5, 12, 24, 0.9) 100%
+            );
+        }
+
+        .tag {
+            color: #dceaff;
+            border: 1px solid rgba(133, 192, 255, 0.22);
+            background: rgba(110, 156, 255, 0.12);
+        }
+
+        html:not(.dark) .tag {
+            color: #244a76;
+            background: rgba(37, 99, 235, 0.08);
+            border-color: rgba(37, 99, 235, 0.16);
+        }
+
+        .skill-card {
+            border: 1px solid var(--line);
+            background: var(--panel);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(41, 215, 255, 0.5);
+        }
+
+        .progress-track {
+            background: rgba(122, 145, 183, 0.2);
+        }
+
+        .progress-value {
+            background: linear-gradient(90deg, #7c5cff, #29d7ff);
+            box-shadow: 0 0 16px rgba(41, 215, 255, 0.45);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .floating-orb {
+            filter: blur(2px);
+            pointer-events: none;
+        }
+
+        .cursor-glow {
+            width: 440px;
+            height: 440px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -1;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(88, 116, 255, 0.14), transparent 68%);
+            transition: left 0.14s ease-out, top 0.14s ease-out;
+        }
+
+        .noise {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: #42f59e;
+            box-shadow: 0 0 0 0 rgba(66, 245, 158, 0.7);
+            animation: ping-soft 2s infinite;
+        }
+
+        @keyframes ping-soft {
+            0% {
+                box-shadow: 0 0 0 0 rgba(66, 245, 158, 0.55);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(66, 245, 158, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(66, 245, 158, 0);
+            }
+        }
+
+        .scroll-indicator {
+            width: 1px;
+            height: 82px;
+            overflow: hidden;
+            background: var(--line);
+        }
+
+        .scroll-indicator::after {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 42%;
+            background: linear-gradient(#7c5cff, #29d7ff);
+            animation: scrollLine 1.8s ease-in-out infinite;
+        }
+
+        @keyframes scrollLine {
+            0% {
+                transform: translateY(-100%);
+            }
+            100% {
+                transform: translateY(250%);
+            }
+        }
+
+        .input-field {
+            width: 100%;
+            color: var(--text);
+            border: 1px solid var(--line);
+            background: rgba(122, 145, 183, 0.06);
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .input-field:focus {
+            border-color: rgba(41, 215, 255, 0.72);
+            background: rgba(41, 215, 255, 0.04);
+            box-shadow: 0 0 0 4px rgba(41, 215, 255, 0.10);
+        }
+
+        .input-field::placeholder {
+            color: var(--muted);
+        }
+
+        @media (max-width: 768px) {
+            .cursor-glow {
+                display: none;
+            }
+
+            .hero-name {
+                line-height: 1.02;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <script>
+        /*
+          Theme initialization before page render:
+          - Uses saved preference if available
+          - Otherwise uses operating system preference
+        */
+        (function () {
+            const savedTheme = localStorage.getItem("akshay-portfolio-theme");
+            const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+            if (savedTheme === "light" || (!savedTheme && !systemPrefersDark)) {
+                document.documentElement.classList.remove("dark");
+            } else {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
+</head>
+
+<body>
+    <div class="cursor-glow" id="cursor-glow"></div>
+    <div class="noise"></div>
+
+    <!-- Background decorative elements -->
+    <div class="floating-orb fixed top-24 -left-20 h-64 w-64 rounded-full bg-electric/20 animate-float"></div>
+    <div class="floating-orb fixed right-0 top-1/3 h-72 w-72 rounded-full bg-cyan/10 animate-float-slow"></div>
+
+    <!-- Header -->
+    <header class="fixed inset-x-0 top-0 z-50">
+        <nav class="mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-2xl border border-transparent px-4 py-3 transition-all duration-300 md:px-6"
+            id="navbar">
+            <a href="#home" class="group flex items-center gap-3" aria-label="Go to home">
+                <div class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-electric via-violet-500 to-cyan text-sm font-bold text-white shadow-lg shadow-violet-500/25">
+                    AK
+                    <div class="absolute inset-0 bg-white/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+                </div>
+                <div class="leading-none">
+                    <p class="display-font text-base font-bold tracking-tight">AKSHAY<span class="text-cyan">.AI</span></p>
+                    <p class="mono-font mt-1 text-[9px] uppercase tracking-[0.18em]" style="color: var(--muted);">Build • Learn • Ship</p>
+                </div>
+            </a>
+
+            <div class="hidden items-center gap-7 md:flex" id="desktop-nav"></div>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle"
+                    class="glass flex h-10 w-10 items-center justify-center rounded-xl transition-transform hover:scale-105"
+                    aria-label="Toggle day and night mode"
+                    title="Toggle theme">
+                    <i class="fa-solid fa-sun text-sm" id="theme-icon"></i>
+                </button>
+
+                <a href="#contact"
+                    class="hidden rounded-xl px-4 py-2 text-sm font-semibold text-white btn-primary md:inline-flex">
+                    Let's talk
+                    <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                </a>
+
+                <button id="mobile-menu-button"
+                    class="glass flex h-10 w-10 items-center justify-center rounded-xl md:hidden"
+                    aria-label="Open mobile navigation"
+                    aria-expanded="false">
+                    <i class="fa-solid fa-bars" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobile-menu"
+            class="glass mx-4 mt-2 hidden rounded-2xl p-3 shadow-2xl md:hidden">
+            <div class="space-y-1" id="mobile-nav"></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section id="home" class="relative flex min-h-screen items-center overflow-hidden pt-28">
+            <div class="absolute left-[12%] top-[20%] h-32 w-32 rounded-full border border-cyan/20 animate-pulseGlow"></div>
+            <div class="absolute bottom-[12%] right-[10%] h-20 w-20 rounded-full border border-violet-400/30 animate-float"></div>
+
+            <div class="mx-auto w-full max-w-7xl px-5 py-16 md:px-6 lg:py-24">
+                <div class="grid items-center gap-16 lg:grid-cols-[1.2fr_0.8fr]">
+                    <div class="reveal">
+                        <div class="mb-7 inline-flex items-center gap-3 rounded-full border px-4 py-2 text-xs font-medium"
+                            style="border-color: var(--line); color: var(--muted); background: var(--panel);">
+                            <span class="status-dot"></span>
+                            <span>Available for AI & web projects</span>
+                            <span class="h-1 w-1 rounded-full bg-current opacity-40"></span>
+                            <span class="mono-font text-[10px]">INDIA / REMOTE</span>
+                        </div>
+
+                        <p class="mono-font mb-5 text-xs uppercase tracking-[0.22em] text-cyan md:text-sm">
+                            Hello, I'm Akshay Kumar
+                        </p>
+
+                        <h1 class="display-font hero-name max-w-4xl text-5xl font-bold tracking-[-0.06em] sm:text-6xl md:text-7xl lg:text-8xl">
+                            Engineering ideas into intelligent experiences.
+                        </h1>
+
+                        <div class="mt-7 flex flex-wrap items-center gap-3 text-base md:text-lg" style="color: var(--muted);">
+                            <span>I build with</span>
+                            <span id="typewriter"
+                                class="rounded-lg border border-cyan/20 bg-cyan/5 px-3 py-1 font-semibold text-cyan">AI/ML</span>
+                            <span>for the web and beyond.</span>
+                        </div>
+
+                        <p class="mt-7 max-w-2xl text-base leading-8 md:text-lg" style="color: var(--muted);">
+                            Data Science student at <span class="font-semibold" style="color: var(--text);">IIT Madras</span>,
+                            Machine Learning enthusiast, GenAI developer, and full-stack builder.
+                            I turn data, models, and ambitious ideas into products people can actually use.
+                        </p>
+
+                        <div class="mt-9 flex flex-wrap gap-4">
+                            <a href="#projects"
+                                class="btn-primary inline-flex items-center justify-center rounded-xl px-6 py-3.5 font-semibold">
+                                Explore my work
+                                <i class="fa-solid fa-arrow-right ml-3"></i>
+                            </a>
+
+                            <!-- Replace resume.pdf with your actual CV file -->
+                            <a href="Akshay Kumar Sahu (1).pdf" target="_blank"
+                                class="btn-outline inline-flex items-center justify-center rounded-xl px-6 py-3.5 font-semibold">
+                                <i class="fa-solid fa-file-arrow-down mr-3 text-cyan"></i>
+                                Download CV
+                            </a>
+                        </div>
+
+                        <div class="mt-12 flex flex-wrap gap-x-8 gap-y-5">
+                            <div>
+                                <p class="display-font text-2xl font-bold">AI / ML</p>
+                                <p class="mt-1 text-sm" style="color: var(--muted);">Models & pipelines</p>
+                            </div>
+                            <div class="border-l pl-8" style="border-color: var(--line);">
+                                <p class="display-font text-2xl font-bold">LLM / RAG</p>
+                                <p class="mt-1 text-sm" style="color: var(--muted);">Intelligent systems</p>
+                            </div>
+                            <div class="border-l pl-8" style="border-color: var(--line);">
+                                <p class="display-font text-2xl font-bold">Full Stack</p>
+                                <p class="mt-1 text-sm" style="color: var(--muted);">Beautiful interfaces</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal relative mx-auto w-full max-w-md lg:max-w-none">
+                        <div class="absolute -inset-9 rounded-full bg-gradient-to-br from-electric/20 via-cyan/15 to-rose/20 blur-3xl animate-pulseGlow"></div>
+
+                        <div class="portrait-ring relative mx-auto aspect-square w-[88%] max-w-[410px] rounded-[2.5rem] rotate-3">
+                            <div class="portrait-ring-inner relative h-full w-full overflow-hidden rounded-[2.35rem] -rotate-3">
+                                <!-- Replace this image URL with your own professional photograph -->
+                                <img src="images/akshay-profile.jpg.jpg"
+                                    alt="Portrait placeholder for Akshay Kumar"
+                                    class="h-full w-full object-cover object-center grayscale-[15%] contrast-110" />
+
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#06101e] via-transparent to-transparent"></div>
+
+                                <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                                    <p class="mono-font text-[10px] uppercase tracking-[0.2em] text-cyan">Currently exploring</p>
+                                    <p class="display-font mt-2 text-xl font-semibold">Generative AI & RAG</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass absolute -left-4 bottom-8 rounded-2xl p-4 shadow-xl md:-left-8">
+                            <div class="flex items-center gap-3">
+                                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-cyan text-white">
+                                    <i class="fa-solid fa-brain"></i>
+                                </div>
+                                <div>
+                                    <p class="mono-font text-[10px] uppercase tracking-wider" style="color: var(--muted);">Focus Area</p>
+                                    <p class="text-sm font-semibold">AI-Powered Products</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass absolute -right-3 top-10 rounded-2xl px-4 py-3 shadow-xl md:-right-8">
+                            <p class="mono-font text-[10px] uppercase tracking-wider text-cyan">Building in public</p>
+                            <p class="mt-1 text-sm font-semibold">Code × Creativity</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-14 hidden items-end gap-4 lg:flex">
+                    <p class="mono-font text-[10px] uppercase tracking-[0.2em]" style="color: var(--muted);">Scroll to discover</p>
+                    <div class="scroll-indicator"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee -->
+        <section class="overflow-hidden border-y py-4" style="border-color: var(--line); background: var(--panel);">
+            <div class="flex w-max animate-marquee whitespace-nowrap">
+                <div class="flex items-center gap-8 pr-8 text-sm font-semibold uppercase tracking-[0.15em]" style="color: var(--muted);">
+                    <span>Python</span><i class="fa-solid fa-star text-cyan text-[8px]"></i>
+                    <span>Machine Learning</span><i class="fa-solid fa-star text-electric text-[8px]"></i>
+                    <span>Deep Learning</span><i class="fa-solid fa-star text-rose text-[8px]"></i>
+                    <span>LLMs</span><i class="fa-solid fa-star text-cyan text-[8px]"></i>
+                    <span>LangChain</span><i class="fa-solid fa-star text-electric text-[8px]"></i>
+                    <span>RAG Systems</span><i class="fa-solid fa-star text-rose text-[8px]"></i>
+                    <span>React</span><i class="fa-solid fa-star text-cyan text-[8px]"></i>
+                    <span>Data Science</span><i class="fa-solid fa-star text-electric text-[8px]"></i>
+                </div>
+                <div class="flex items-center gap-8 pr-8 text-sm font-semibold uppercase tracking-[0.15em]" style="color: var(--muted);">
+                    <span>Python</span><i class="fa-solid fa-star text-cyan text-[8px]"></i>
+                    <span>Machine Learning</span><i class="fa-solid fa-star text-electric text-[8px]"></i>
+                    <span>Deep Learning</span><i class="fa-solid fa-star text-rose text-[8px]"></i>
+                    <span>LLMs</span><i class="fa-solid fa-star text-cyan text-[8px]"></i>
+                    <span>LangChain</span><i class="fa-solid fa-star text-electric text-[8px]"></i>
+                    <span>RAG Systems</span><i class="fa-solid fa-star text-rose text-[8px]"></i>
+                    <span>React</span><i class="fa-solid fa-star text-cyan text-[8px]"></i>
+                    <span>Data Science</span><i class="fa-solid fa-star text-electric text-[8px]"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section-shell py-24 md:py-32">
+            <div class="mx-auto max-w-7xl px-5 md:px-6">
+                <div class="grid gap-14 lg:grid-cols-[0.75fr_1.25fr]">
+                    <div class="reveal">
+                        <p class="mono-font text-xs uppercase tracking-[0.2em] text-cyan">01 / About me</p>
+                        <h2 class="display-font mt-4 text-4xl font-bold tracking-[-0.04em] md:text-5xl">
+                            Curiosity is my core technology.
+                        </h2>
+
+                        <div class="mt-8 h-px w-full bg-gradient-to-r from-electric via-cyan to-transparent"></div>
+
+                        <div class="mt-8 flex items-center gap-4">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-electric/10 text-electric">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">IIT Madras</p>
+                                <p class="text-sm" style="color: var(--muted);">B.S. in Data Science · 2024–2028</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal">
+                        <p class="max-w-3xl text-xl leading-9 md:text-2xl md:leading-10" style="color: var(--muted);">
+                            I am Akshay, a Data Science student and builder passionate about using
+                            <span class="font-semibold" style="color: var(--text);">artificial intelligence</span>
+                            to solve meaningful problems. I enjoy the complete journey — understanding data,
+                            training models, designing interfaces, and deploying useful applications.
+                        </p>
+
+                        <div class="mt-10 grid gap-5 md:grid-cols-2">
+                            <article class="glass rounded-2xl p-6">
+                                <i class="fa-solid fa-microchip text-xl text-cyan"></i>
+                                <h3 class="display-font mt-5 text-xl font-bold">Intelligence</h3>
+                                <p class="mt-2 leading-7" style="color: var(--muted);">
+                                    I work with ML, deep learning, NLP, computer vision, LLMs, and Generative AI.
+                                </p>
+                            </article>
+
+                            <article class="glass rounded-2xl p-6">
+                                <i class="fa-solid fa-wand-magic-sparkles text-xl text-electric"></i>
+                                <h3 class="display-font mt-5 text-xl font-bold">Experience</h3>
+                                <p class="mt-2 leading-7" style="color: var(--muted);">
+                                    I combine engineering with visual thinking to make products clear, modern, and usable.
+                                </p>
+                            </article>
+                        </div>
+
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <a href="https://github.com/akshayy143" target="_blank" rel="noopener noreferrer"
+                                class="btn-outline inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold">
+                                <i class="fa-brands fa-github mr-2"></i> GitHub
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/akshaykumar143/" target="_blank" rel="noopener noreferrer"
+                                class="btn-outline inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold">
+                                <i class="fa-brands fa-linkedin-in mr-2 text-[#0a66c2]"></i> LinkedIn
+                            </a>
+
+                            <a href="https://leetcode.com/u/akshayiittm143/" target="_blank" rel="noopener noreferrer"
+                                class="btn-outline inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold">
+                                <i class="fa-solid fa-code mr-2 text-yellow-500"></i> LeetCode
+                            </a>
+
+                            <a href="https://x.com/Aakshayy12" target="_blank" rel="noopener noreferrer"
+                                class="btn-outline inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold">
+                                <i class="fa-brands fa-x-twitter mr-2"></i> X / Twitter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="section-shell py-24 md:py-32">
+            <div class="mx-auto max-w-7xl px-5 md:px-6">
+                <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+                    <div class="reveal">
+                        <p class="mono-font text-xs uppercase tracking-[0.2em] text-cyan">02 / Capabilities</p>
+                        <h2 class="display-font mt-4 text-4xl font-bold tracking-[-0.04em] md:text-5xl">
+                            My technical toolkit.
+                        </h2>
+                    </div>
+                    <p class="reveal max-w-md leading-7 md:text-right" style="color: var(--muted);">
+                        A focused mix of data, AI, software engineering, and product development skills.
+                    </p>
+                </div>
+
+                <div id="skills-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section-shell py-24 md:py-32">
+            <div class="mx-auto max-w-7xl px-5 md:px-6">
+                <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                    <div class="reveal">
+                        <p class="mono-font text-xs uppercase tracking-[0.2em] text-cyan">03 / Selected work</p>
+                        <h2 class="display-font mt-4 text-4xl font-bold tracking-[-0.04em] md:text-5xl">
+                            Things I've built.
+                        </h2>
+                    </div>
+                    <p class="reveal max-w-md leading-7 md:text-right" style="color: var(--muted);">
+                        Experiments, predictive models, web apps, and data products built while learning by shipping.
+                    </p>
+                </div>
+
+                <div id="projects-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+
+                <div class="reveal mt-10 text-center">
+                    <a href="https://github.com/akshayy143" target="_blank" rel="noopener noreferrer"
+                        class="btn-outline inline-flex items-center rounded-xl px-6 py-3.5 font-semibold">
+                        View more on GitHub
+                        <i class="fa-solid fa-arrow-right ml-3 text-cyan"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey -->
+        <section class="section-shell py-24 md:py-32">
+            <div class="mx-auto max-w-7xl px-5 md:px-6">
+                <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+                    <div class="reveal">
+                        <p class="mono-font text-xs uppercase tracking-[0.2em] text-cyan">04 / Journey</p>
+                        <h2 class="display-font mt-4 text-4xl font-bold tracking-[-0.04em] md:text-5xl">
+                            Learning in public. Building with intent.
+                        </h2>
+                    </div>
+
+                    <div class="reveal space-y-4" id="timeline"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section-shell relative overflow-hidden py-24 md:py-32">
+            <div class="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-electric/15 blur-3xl"></div>
+            <div class="absolute -right-20 top-0 h-72 w-72 rounded-full bg-cyan/10 blur-3xl"></div>
+
+            <div class="relative mx-auto max-w-7xl px-5 md:px-6">
+                <div class="grid gap-12 lg:grid-cols-2">
+                    <div class="reveal">
+                        <p class="mono-font text-xs uppercase tracking-[0.2em] text-cyan">05 / Contact</p>
+
+                        <h2 class="display-font mt-4 max-w-xl text-5xl font-bold tracking-[-0.05em] md:text-6xl">
+                            Let's build something that matters.
+                        </h2>
+
+                        <p class="mt-7 max-w-xl text-lg leading-8" style="color: var(--muted);">
+                            Have an AI project, data problem, collaboration idea, internship opportunity,
+                            or just want to connect? My inbox is open.
+                        </p>
+
+                        <div class="mt-10 space-y-4" id="contact-info"></div>
+
+                        <div class="mt-10 flex gap-3" id="social-links"></div>
+                    </div>
+
+                    <div class="reveal glass rounded-3xl p-6 shadow-2xl md:p-8">
+                        <form id="contact-form" class="space-y-5">
+                            <div>
+                                <label for="name" class="mb-2 block text-sm font-semibold">Your name</label>
+                                <input id="name" name="name" type="text" required placeholder="e.g. Priya Sharma"
+                                    class="input-field rounded-xl px-4 py-3.5" />
+                            </div>
+
+                            <div>
+                                <label for="email" class="mb-2 block text-sm font-semibold">Email address</label>
+                                <input id="email" name="email" type="email" required placeholder="you@example.com"
+                                    class="input-field rounded-xl px-4 py-3.5" />
+                            </div>
+
+                            <div>
+                                <label for="message" class="mb-2 block text-sm font-semibold">Your message</label>
+                                <textarea id="message" name="message" required rows="5"
+                                    placeholder="Tell me a little about your idea..."
+                                    class="input-field resize-none rounded-xl px-4 py-3.5"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="btn-primary flex w-full items-center justify-center rounded-xl px-6 py-4 font-semibold">
+                                Send message
+                                <i class="fa-solid fa-paper-plane ml-3"></i>
+                            </button>
+
+                            <p class="text-center text-xs leading-5" style="color: var(--muted);">
+                                This form opens your email client. For production, connect it to Formspree, EmailJS, or your backend API.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t py-8" style="border-color: var(--line);">
+        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-sm md:flex-row md:items-center md:justify-between md:px-6"
+            style="color: var(--muted);">
+            <p>
+                © <span id="current-year"></span> Akshay Kumar. Crafted with curiosity and code.
+            </p>
+
+            <div class="flex items-center gap-2">
+                <span class="status-dot"></span>
+                <span class="mono-font text-[10px] uppercase tracking-[0.18em]">System online</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================
+           DATA
+        ========================== */
+
+        const navigationItems = [
+            { label: "Home", href: "#home" },
+            { label: "About", href: "#about" },
+            { label: "Skills", href: "#skills" },
+            { label: "Projects", href: "#projects" },
+            { label: "Contact", href: "#contact" }
+        ];
+
+        const skills = [
+            { icon: "fa-brands fa-python", name: "Python & Data Analysis", level: 95, tools: "NumPy · Pandas · Matplotlib · Seaborn" },
+            { icon: "fa-solid fa-chart-line", name: "Machine Learning", level: 88, tools: "Scikit-learn · XGBoost · Regression" },
+            { icon: "fa-solid fa-brain", name: "Deep Learning", level: 80, tools: "PyTorch · TensorFlow · Neural Networks" },
+            { icon: "fa-solid fa-comments", name: "NLP, LLMs & GenAI", level: 87, tools: "LangChain · Hugging Face · RAG" },
+            { icon: "fa-solid fa-code", name: "Web Development", level: 90, tools: "JavaScript · React · Node.js · Express" },
+            { icon: "fa-solid fa-database", name: "Data Preparation", level: 88, tools: "EDA · Cleaning · Feature Engineering" },
+            { icon: "fa-solid fa-eye", name: "Computer Vision", level: 76, tools: "OpenCV · Deep Learning" },
+            { icon: "fa-solid fa-terminal", name: "DSA & Problem Solving", level: 85, tools: "C++ · Algorithms · LeetCode" },
+            { icon: "fa-solid fa-cloud-arrow-up", name: "Deployment & Tools", level: 82, tools: "Git · GitHub · Streamlit · APIs" }
+        ];
+
+        const projects = [
+            {
+                number: "01",
+                title: "Sales Analysis & Prediction",
+                description: "Exploratory data analysis project that transforms electronic-shop sales data into useful business insights and predictions.",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85",
+                technologies: ["Python", "EDA", "Scikit-learn", "Seaborn"],
+                link: "https://github.com/akshayy143/Sales-Analysis-of-Electronic-shop/blob/main/analysis%20file.ipynb",
+                featured: true
+            },
+            {
+                number: "02",
+                title: "Car Price Prediction",
+                description: "A machine learning project using data preprocessing and linear regression to estimate used-car prices.",
+                image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85",
+                technologies: ["Python", "Pandas", "Linear Regression", "ML"],
+                link: "https://github.com/akshayy143/Car-Price-Prediction/blob/main/CraPricePrediction_LinearRegression_1-checkpoint.ipynb"
+            },
+            {
+                number: "03",
+                title: "Hotel Booking Platform",
+                description: "A responsive hotel discovery and booking website designed for a clean, practical user experience.",
+                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
+                technologies: ["React", "JavaScript", "API Integration"],
+                link: "https://hb-gs.vercel.app/"
+            },
+            {
+                number: "04",
+                title: "Decision Tree From Data",
+                description: "An implementation-focused notebook exploring decision trees and random forests for classification and prediction.",
+                image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=85",
+                technologies: ["Random Forest", "Scikit-learn", "NumPy", "Pandas"],
+                link: "https://github.com/akshayy143/Decision-Tree-implementation-part-2/blob/main/notebooks_Untitled13%20(1).ipynb"
+            },
+            {
+                number: "05",
+                title: "Breast Cancer Prediction",
+                description: "A supervised machine learning project that investigates medical data and predicts breast cancer outcomes.",
+                image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85",
+                technologies: ["Machine Learning", "Train-Test Split", "Matplotlib"],
+                link: "https://github.com/akshayy143/Breast-Cancer-Prediction/blob/main/notebooks_Untitled18.ipynb"
+            },
+            {
+                number: "06",
+                title: "Fitness Tracking App",
+                description: "A mobile-first concept for tracking workouts, progress, and health routines with an intuitive interface.",
+                image: "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=900&q=85",
+                technologies: ["React Native", "Firebase", "Redux"],
+                link: "#"
+            }
+        ];
+
+        const timelineItems = [
+            {
+                year: "2024 — 2028",
+                title: "B.S. in Data Science · IIT Madras",
+                description: "Building foundations in programming, statistics, machine learning, data systems, and problem solving."
+            },
+            {
+                year: "NOW",
+                title: "Exploring AI, LLMs & RAG",
+                description: "Developing intelligent applications with LangChain, embeddings, vector search, and modern generative AI workflows."
+            },
+            {
+                year: "ONGOING",
+                title: "Shipping practical projects",
+                description: "Creating end-to-end ML and web projects to strengthen real-world engineering and product skills."
+            }
+        ];
+
+        const contactInfo = [
+            {
+                icon: "fa-solid fa-envelope",
+                label: "Email",
+                text: "iitmakshay@gmail.com",
+                href: "mailto:iitmakshay@gmail.com"
+            },
+            {
+                icon: "fa-solid fa-location-dot",
+                label: "Based in",
+                text: "India",
+                href: "#"
+            }
+        ];
+
+        const socialLinks = [
+            {
+                icon: "fa-brands fa-github",
+                label: "GitHub",
+                href: "https://github.com/akshayy143"
+            },
+            {
+                icon: "fa-brands fa-linkedin-in",
+                label: "LinkedIn",
+                href: "https://www.linkedin.com/in/akshaykumar143/"
+            },
+            {
+                icon: "fa-brands fa-x-twitter",
+                label: "X / Twitter",
+                href: "https://x.com/Aakshayy12"
+            },
+            {
+                icon: "fa-solid fa-code",
+                label: "LeetCode",
+                href: "https://leetcode.com/u/akshayiittm143/"
+            }
+        ];
+
+        /* =========================
+           RENDER FUNCTIONS
+        ========================== */
+
+        function renderDesktopNav(items) {
+            return items.map(item => `
+                <a href="${item.href}" class="nav-link relative text-sm font-medium">
+                    ${item.label}
+                </a>
+            `).join("");
+        }
+
+        function renderMobileNav(items) {
+            return items.map(item => `
+                <a href="${item.href}" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-semibold transition hover:bg-white/10">
+                    ${item.label}
+                </a>
+            `).join("");
+        }
+
+        function renderSkills(items) {
+            return items.map(skill => `
+                <article class="skill-card reveal rounded-2xl p-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-electric/15 to-cyan/15 text-cyan">
+                            <i class="${skill.icon} text-lg"></i>
+                        </div>
+                        <span class="mono-font text-xs text-cyan">${skill.level}%</span>
+                    </div>
+
+                    <h3 class="display-font mt-5 text-lg font-bold">${skill.name}</h3>
+                    <p class="mt-2 text-sm leading-6" style="color: var(--muted);">${skill.tools}</p>
+
+                    <div class="progress-track mt-5 h-1.5 overflow-hidden rounded-full">
+                        <div class="progress-value skill-progress h-full rounded-full" data-width="${skill.level}%"></div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function renderProjects(items) {
+            return items.map((project, index) => `
+                <article class="project-card reveal rounded-3xl ${project.featured ? "md:col-span-2 lg:col-span-2" : ""}">
+                    <div class="relative h-72 overflow-hidden ${project.featured ? "md:h-80" : ""}">
+                        <img
+                            src="${project.image}"
+                            alt="${project.title}"
+                            loading="lazy"
+                            class="project-image h-full w-full object-cover"
+                        />
+                        <div class="project-overlay absolute inset-0"></div>
+
+                        <div class="absolute left-5 top-5 flex items-center gap-3">
+                            <span class="mono-font rounded-lg border border-white/20 bg-black/20 px-2.5 py-1 text-[10px] font-medium tracking-wider text-white backdrop-blur-md">
+                                PROJECT ${project.number}
+                            </span>
+                        </div>
+
+                        <a href="${project.link}" target="_blank" rel="noopener noreferrer"
+                            class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-black/25 text-white backdrop-blur-md transition hover:scale-110 hover:bg-electric"
+                            aria-label="Open ${project.title}">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                        <div class="absolute inset-x-0 bottom-0 p-6">
+                            <h3 class="display-font text-2xl font-bold text-white">${project.title}</h3>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <p class="leading-7" style="color: var(--muted);">${project.description}</p>
+
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            ${project.technologies.map(tech => `
+                                <span class="tag rounded-full px-3 py-1 text-xs font-medium">${tech}</span>
+                            `).join("")}
+                        </div>
+
+                        <a href="${project.link}" target="_blank" rel="noopener noreferrer"
+                            class="mt-6 inline-flex items-center text-sm font-semibold text-cyan transition hover:text-electric">
+                            Explore project
+                            <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function renderTimeline(items) {
+            return items.map((item, index) => `
+                <article class="glass relative rounded-2xl p-6 md:p-7">
+                    <div class="absolute bottom-0 left-0 top-0 w-1 rounded-l-2xl bg-gradient-to-b from-electric to-cyan"></div>
+                    <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                        <div>
+                            <p class="mono-font text-[10px] uppercase tracking-[0.18em] text-cyan">${item.year}</p>
+                            <h3 class="display-font mt-2 text-xl font-bold">${item.title}</h3>
+                            <p class="mt-3 max-w-2xl leading-7" style="color: var(--muted);">${item.description}</p>
+                        </div>
+                        <span class="display-font text-2xl font-bold opacity-20">0${index + 1}</span>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function renderContactInfo(items) {
+            return items.map(item => `
+                <a href="${item.href}" class="glass flex items-center gap-4 rounded-2xl p-4 transition hover:border-cyan/40">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-electric/15 to-cyan/15 text-cyan">
+                        <i class="${item.icon}"></i>
+                    </div>
+                    <div>
+                        <p class="mono-font text-[10px] uppercase tracking-[0.16em]" style="color: var(--muted);">${item.label}</p>
+                        <p class="mt-1 text-sm font-semibold">${item.text}</p>
+                    </div>
+                </a>
+            `).join("");
+        }
+
+        function renderSocialLinks(items) {
+            return items.map(item => `
+                <a href="${item.href}" target="_blank" rel="noopener noreferrer"
+                    class="glass flex h-11 w-11 items-center justify-center rounded-xl transition hover:-translate-y-1 hover:border-cyan/50 hover:text-cyan"
+                    aria-label="${item.label}" title="${item.label}">
+                    <i class="${item.icon}"></i>
+                </a>
+            `).join("");
+        }
+
+        /* =========================
+           THEME
+        ========================== */
+
+        function updateThemeButton() {
+            const isDark = document.documentElement.classList.contains("dark");
+            const icon = document.getElementById("theme-icon");
+            const button = document.getElementById("theme-toggle");
+
+            icon.className = isDark ? "fa-solid fa-sun text-sm text-sunrise" : "fa-solid fa-moon text-sm text-electric";
+            button.setAttribute(
+                "aria-label",
+                isDark ? "Switch to day mode" : "Switch to night mode"
+            );
+            button.setAttribute(
+                "title",
+                isDark ? "Switch to day mode" : "Switch to night mode"
+            );
+        }
+
+        function toggleTheme() {
+            const root = document.documentElement;
+            const isDark = root.classList.contains("dark");
+
+            root.classList.toggle("dark", !isDark);
+            localStorage.setItem("akshay-portfolio-theme", !isDark ? "dark" : "light");
+
+            updateThemeButton();
+        }
+
+        /* =========================
+           INTERACTIONS
+        ========================== */
+
+        function setupRevealAnimation() {
+            const observer = new IntersectionObserver(
+                entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("show");
+
+                            const progressBars = entry.target.querySelectorAll(".skill-progress");
+                            progressBars.forEach(bar => {
+                                bar.style.width = bar.dataset.width;
+                            });
+
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    threshold: 0.12,
+                    rootMargin: "0px 0px -30px 0px"
+                }
+            );
+
+            document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+        }
+
+        function setupActiveNavigation() {
+            const sections = document.querySelectorAll("main section[id]");
+            const navLinks = document.querySelectorAll(".nav-link");
+
+            const observer = new IntersectionObserver(
+                entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            navLinks.forEach(link => {
+                                link.classList.toggle(
+                                    "active",
+                                    link.getAttribute("href") === `#${entry.target.id}`
+                                );
+                            });
+                        }
+                    });
+                },
+                {
+                    rootMargin: "-45% 0px -50% 0px",
+                    threshold: 0
+                }
+            );
+
+            sections.forEach(section => observer.observe(section));
+        }
+
+        function setupNavbarScroll() {
+            const navbar = document.getElementById("navbar");
+
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 30) {
+                    navbar.classList.add("glass", "shadow-lg");
+                    navbar.classList.remove("border-transparent");
+                } else {
+                    navbar.classList.remove("glass", "shadow-lg");
+                    navbar.classList.add("border-transparent");
+                }
+            });
+        }
+
+        function setupCursorGlow() {
+            const cursorGlow = document.getElementById("cursor-glow");
+
+            window.addEventListener("mousemove", event => {
+                cursorGlow.style.left = `${event.clientX}px`;
+                cursorGlow.style.top = `${event.clientY}px`;
+            });
+        }
+
+        function setupTypewriter() {
+            const words = [
+                "AI/ML",
+                "LLM systems",
+                "RAG pipelines",
+                "data products",
+                "beautiful interfaces"
+            ];
+
+            const element = document.getElementById("typewriter");
+            let wordIndex = 0;
+            let charIndex = 0;
+            let deleting = false;
+
+            function type() {
+                const currentWord = words[wordIndex];
+
+                if (!deleting) {
+                    element.textContent = currentWord.slice(0, charIndex + 1);
+                    charIndex++;
+
+                    if (charIndex === currentWord.length) {
+                        deleting = true;
+                        setTimeout(type, 1500);
+                        return;
+                    }
+                } else {
+                    element.textContent = currentWord.slice(0, charIndex - 1);
+                    charIndex--;
+
+                    if (charIndex === 0) {
+                        deleting = false;
+                        wordIndex = (wordIndex + 1) % words.length;
+                    }
+                }
+
+                setTimeout(type, deleting ? 45 : 85);
+            }
+
+            type();
+        }
+
+        function setupMobileMenu() {
+            const button = document.getElementById("mobile-menu-button");
+            const menu = document.getElementById("mobile-menu");
+            const icon = document.getElementById("mobile-menu-icon");
+
+            button.addEventListener("click", () => {
+                const willOpen = menu.classList.contains("hidden");
+
+                menu.classList.toggle("hidden");
+                button.setAttribute("aria-expanded", String(willOpen));
+                icon.className = willOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+            });
+
+            document.querySelectorAll(".mobile-nav-link").forEach(link => {
+                link.addEventListener("click", () => {
+                    menu.classList.add("hidden");
+                    button.setAttribute("aria-expanded", "false");
+                    icon.className = "fa-solid fa-bars";
+                });
+            });
+        }
+
+        function setupContactForm() {
+            const form = document.getElementById("contact-form");
+
+            form.addEventListener("submit", event => {
+                event.preventDefault();
+
+                const name = document.getElementById("name").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const message = document.getElementById("message").value.trim();
+
+                const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+                const body = encodeURIComponent(
+                    `Hi Akshay,\n\n` +
+                    `Name: ${name}\n` +
+                    `Email: ${email}\n\n` +
+                    `Message:\n${message}\n\n` +
+                    `Sent from your portfolio website.`
+                );
+
+                window.location.href = `mailto:iitmakshay@gmail.com?subject=${subject}&body=${body}`;
+                form.reset();
+            });
+        }
+
+        /* =========================
+           INITIALIZATION
+        ========================== */
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+
+            document.getElementById("desktop-nav").innerHTML = renderDesktopNav(navigationItems);
+            document.getElementById("mobile-nav").innerHTML = renderMobileNav(navigationItems);
+            document.getElementById("skills-grid").innerHTML = renderSkills(skills);
+            document.getElementById("projects-grid").innerHTML = renderProjects(projects);
+            document.getElementById("timeline").innerHTML = renderTimeline(timelineItems);
+            document.getElementById("contact-info").innerHTML = renderContactInfo(contactInfo);
+            document.getElementById("social-links").innerHTML = renderSocialLinks(socialLinks);
+
+            document.querySelectorAll(".skill-progress").forEach(bar => {
+                bar.style.width = "0%";
+            });
+
+            updateThemeButton();
+            setupMobileMenu();
+            setupRevealAnimation();
+            setupActiveNavigation();
+            setupNavbarScroll();
+            setupCursorGlow();
+            setupTypewriter();
+            setupContactForm();
+
+            document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+        });
+    </script>
+</body>
+</html>
