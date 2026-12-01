@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <meta name="description"
         content="Akshay Kumar — Data Science student at IIT Madras, ML Engineer, AI/LLM developer and full-stack builder." />
@@ -505,6 +505,53 @@
             #theme-toggle, #mobile-menu-button { width: 2.25rem; height: 2.25rem; }
             #home > div:last-child { padding-inline: .85rem; }
         }
+            /* Phone layout fixes: prevent intrinsic content from widening the page */
+        *, *::before, *::after { min-width: 0; }
+        html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+        img, iframe, video { display: block; max-width: 100%; }
+        #home .grid, #home .grid > * { min-width: 0; }
+        #hero-actions { min-width: 0; }
+        #social-links { flex-wrap: wrap; width: 100%; }
+        #social-links .social-link { max-width: 100%; }
+        #hero-stats > div { min-width: 0; }
+        .portrait-ring { width: min(88vw, 410px); }
+        .portrait-ring-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+        @media (max-width: 767px) {
+            #home { min-height: 100svh; min-height: 100vh; overflow: clip; }
+            #home > div:last-child { padding-top: 6rem; padding-bottom: 3rem; }
+            #home .grid { gap: 2.75rem; }
+            #home .grid > div:first-child { width: 100%; }
+            #home h1 { max-width: 100%; font-size: clamp(2.3rem, 9vw, 3.5rem); line-height: 1.06; overflow-wrap: anywhere; }
+            #home p { overflow-wrap: anywhere; }
+            #hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+            #hero-actions > a { width: 100%; min-width: 0; justify-content: center; white-space: normal; }
+            #social-links { gap: .6rem; }
+            #social-links .social-link { flex: 1 1 auto; justify-content: center; padding: .7rem .85rem; font-size: .85rem; }
+            #hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+            #hero-stats > div { border-left: 0 !important; padding-left: 0 !important; }
+            .portrait-ring { width: min(82vw, 330px); max-width: 100%; transform: none; }
+            .portrait-ring-inner { transform: none; }
+            .portrait-ring-inner img { object-position: center 24%; }
+            .portrait-ring + .glass { left: 0; }
+            .portrait-ring ~ .glass { right: 0; }
+            #featured-videos-title { font-size: clamp(1.5rem, 7vw, 2rem); }
+            .featured-video-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 390px) {
+            #home > div:last-child { padding-left: 1rem; padding-right: 1rem; }
+            #home h1 { font-size: clamp(2.1rem, 9.3vw, 2.6rem); }
+            #social-links .social-link { flex: 1 1 calc(50% - .6rem); }
+            #hero-stats { grid-template-columns: minmax(0, 1fr); }
+            #hero-stats > div { padding-top: .35rem; padding-bottom: .35rem; }
+            .portrait-ring + .glass { left: .25rem; }
+            .portrait-ring ~ .glass { right: .25rem; }
+        }
+        @media (max-width: 340px) {
+            #navbar { padding-left: .6rem; padding-right: .6rem; }
+            #theme-toggle, #mobile-menu-button { width: 2.2rem; height: 2.2rem; }
+            #home > div:last-child { padding-left: .8rem; padding-right: .8rem; }
+            #social-links .social-link { font-size: .78rem; padding: .65rem .6rem; }
+        }
     </style>
 
     <script>
@@ -618,7 +665,7 @@
                             I turn data, models, and ambitious ideas into products people can actually use.
                         </p>
 
-                        <div class="mt-9 flex flex-wrap gap-4">
+                        <div id="hero-actions" class="mt-9 flex flex-wrap gap-4">
                             <a href="#projects"
                                 class="btn-primary inline-flex items-center justify-center rounded-xl px-6 py-3.5 font-semibold">
                                 Explore my work
@@ -635,10 +682,10 @@
 
                         <div class="mt-6 flex flex-wrap items-center gap-4">
                             <span class="mono-font text-[10px] uppercase tracking-[0.18em]" style="color: var(--muted);">Find me online</span>
-                            <div class="flex gap-3" id="social-links"></div>
+                            <div class="flex max-w-full flex-wrap gap-3" id="social-links"></div>
                         </div>
 
-                        <div class="mt-12 flex flex-wrap gap-x-8 gap-y-5">
+                        <div id="hero-stats" class="mt-12 flex flex-wrap gap-x-8 gap-y-5">
                             <div>
                                 <p class="display-font text-2xl font-bold">AI / ML</p>
                                 <p class="mt-1 text-sm" style="color: var(--muted);">Models & pipelines</p>
@@ -660,9 +707,7 @@
                         <div class="portrait-ring relative mx-auto aspect-square w-[88%] max-w-[410px] rounded-[2.5rem] rotate-3">
                             <div class="portrait-ring-inner relative h-full w-full overflow-hidden rounded-[2.35rem] -rotate-3">
                                 <!-- Replace this image URL with your own professional photograph -->
-                                <img src="images/akshay-profile.jpg" alt="Akshay Kumar">
-                                    alt="Portrait placeholder for Akshay Kumar"
-                                    class="h-full w-full object-cover object-center grayscale-[15%] contrast-110" />
+                                <img src="images/akshay-profile.jpg" alt="Akshay Kumar" class="h-full w-full object-cover object-center grayscale-[15%] contrast-110" />
 
                                 <div class="absolute inset-0 bg-gradient-to-t from-[#06101e] via-transparent to-transparent"></div>
 
@@ -1433,6 +1478,7 @@
     </script>
 </body>
 </html>
+
 
 
 
