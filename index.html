@@ -465,6 +465,46 @@
         .social-link[aria-label="LeetCode"] i { color: #e6a400; }
         .social-link[aria-label="YouTube"] i { color: #ff0033; }
         @media (max-width: 640px) { .social-link { padding: .65rem .85rem; font-size: .8rem; } }
+            /* Responsive layout safeguards for phones, tablets, and wide screens */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { width: 100%; max-width: 100%; overflow-x: clip; }
+        img, video, iframe { max-width: 100%; }
+        main section[id] { scroll-margin-top: 5.5rem; }
+        .youtube-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: .8rem; background: #101b16; }
+        .youtube-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .featured-video-grid article { min-width: 0; }
+        @media (min-width: 768px) and (max-width: 1023px) {
+            #desktop-nav { gap: 1rem; }
+            #desktop-nav .nav-link { font-size: .8rem; }
+            #navbar { padding-inline: 1rem; }
+        }
+        @media (max-width: 767px) {
+            #home { min-height: 100svh; min-height: 100vh; padding-bottom: 2rem; }
+            #home > div:last-child { padding-top: 3rem; padding-bottom: 3rem; }
+            .hero-name { font-size: clamp(2.6rem, 10vw, 4.5rem); line-height: 1.02; overflow-wrap: anywhere; }
+            .portrait-ring { width: min(88%, 25rem); }
+            main section:not(#home) { padding-top: clamp(3.5rem, 10vw, 5.5rem); padding-bottom: clamp(3.5rem, 10vw, 5.5rem); }
+            .cursor-glow { display: none; }
+        }
+        @media (max-width: 480px) {
+            #navbar { margin-inline: .25rem; padding: .65rem .7rem; }
+            #navbar > a { gap: .55rem; }
+            #navbar > a > div:first-child { width: 2.35rem; height: 2.35rem; }
+            #navbar p { font-size: .85rem; }
+            #navbar p.mono-font { font-size: .5rem; }
+            #theme-toggle, #mobile-menu-button { width: 2.5rem; height: 2.5rem; }
+            #home > div:last-child { padding-inline: 1.1rem; }
+            #home h1 { letter-spacing: -.045em; }
+            .featured-video-grid article { padding: .6rem; }
+            .featured-video-grid h3 { font-size: 1rem; }
+        }
+        @media (max-width: 360px) {
+            #navbar { gap: .35rem; }
+            #navbar > a { gap: .4rem; }
+            #navbar > a > div:first-child { width: 2.1rem; height: 2.1rem; }
+            #theme-toggle, #mobile-menu-button { width: 2.25rem; height: 2.25rem; }
+            #home > div:last-child { padding-inline: .85rem; }
+        }
     </style>
 
     <script>
@@ -661,23 +701,20 @@
                         </div>
                         <p class="text-sm" style="color: var(--muted);">A couple of things I’ve been building and sharing.</p>
                     </div>
-                    <div class="grid gap-5 md:grid-cols-2">
+                    <div class="featured-video-grid grid gap-5 md:grid-cols-2">
                         <article class="glass overflow-hidden rounded-2xl p-3">
-                            <video class="aspect-video w-full rounded-xl bg-black object-cover" controls preload="metadata" playsinline aria-label="Featured video one">
-                                <source src="videos/video-1.mp4" type="video/mp4" />
-                                Your browser does not support embedded videos.
-                            </video>
+                            <div class="youtube-frame">
+                                <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID_1?rel=0" title="Featured video one" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
                             <h3 class="display-font px-2 pb-1 pt-4 text-lg font-semibold">Featured video one</h3>
                         </article>
                         <article class="glass overflow-hidden rounded-2xl p-3">
-                            <video class="aspect-video w-full rounded-xl bg-black object-cover" controls preload="metadata" playsinline aria-label="Featured video two">
-                                <source src="videos/video-2.mp4" type="video/mp4" />
-                                Your browser does not support embedded videos.
-                            </video>
+                            <div class="youtube-frame">
+                                <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID_2?rel=0" title="Featured video two" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
                             <h3 class="display-font px-2 pb-1 pt-4 text-lg font-semibold">Featured video two</h3>
                         </article>
-                    </div>
-                </section>
+                    </div>                </section>
                 <div class="mt-14 hidden items-end gap-4 lg:flex">
                     <p class="mono-font text-[10px] uppercase tracking-[0.2em]" style="color: var(--muted);">Scroll to discover</p>
                     <div class="scroll-indicator"></div>
@@ -1396,6 +1433,7 @@
     </script>
 </body>
 </html>
+
 
 
 
