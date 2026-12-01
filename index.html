@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,12 +32,12 @@
             theme: {
                 extend: {
                     colors: {
-                        ink: "#07111f",
-                        surface: "#0b1728",
-                        electric: "#7c5cff",
-                        cyan: "#29d7ff",
-                        rose: "#ff5c93",
-                        sunrise: "#ffb86b"
+                        ink: "#17372d",
+                        surface: "#fffdf8",
+                        electric: "#275c48",
+                        cyan: "#b5cf42",
+                        rose: "#c7795d",
+                        sunrise: "#d9a45b"
                     },
                     fontFamily: {
                         display: ["Space Grotesk", "sans-serif"],
@@ -76,16 +76,16 @@
 
     <style>
         :root {
-            --bg: #f8fafc;
-            --bg-2: #eff6ff;
-            --text: #0f172a;
-            --muted: #526174;
-            --line: rgba(15, 23, 42, 0.10);
-            --panel: rgba(255, 255, 255, 0.72);
-            --panel-solid: #ffffff;
-            --header: rgba(248, 250, 252, 0.75);
-            --grid: rgba(41, 215, 255, 0.13);
-            --shadow: rgba(23, 41, 75, 0.14);
+            --bg: #f7f5ef;
+            --bg-2: #eeefe7;
+            --text: #17372d;
+            --muted: #68766e;
+            --line: rgba(23, 55, 45, 0.13);
+            --panel: rgba(255, 253, 248, 0.82);
+            --panel-solid: #fffdf8;
+            --header: rgba(247, 245, 239, 0.82);
+            --grid: rgba(39, 92, 72, 0.06);
+            --shadow: rgba(31, 53, 43, 0.10);
         }
 
         html.dark {
@@ -115,9 +115,9 @@
             overflow-x: hidden;
             color: var(--text);
             background:
-                radial-gradient(circle at 8% 8%, rgba(124, 92, 255, 0.18), transparent 31rem),
-                radial-gradient(circle at 90% 18%, rgba(41, 215, 255, 0.12), transparent 29rem),
-                radial-gradient(circle at 50% 90%, rgba(255, 92, 147, 0.09), transparent 30rem),
+                radial-gradient(circle at 8% 8%, rgba(181, 207, 66, 0.13), transparent 31rem),
+                radial-gradient(circle at 90% 18%, rgba(39, 92, 72, 0.08), transparent 29rem),
+                radial-gradient(circle at 50% 90%, rgba(199, 121, 93, 0.06), transparent 30rem),
                 var(--bg);
             font-family: "DM Sans", sans-serif;
             transition: background 0.35s ease, color 0.35s ease;
@@ -441,6 +441,30 @@
                 transition-duration: 0.01ms !important;
             }
         }
+    
+        /* Editorial portfolio redesign */
+        body { background: radial-gradient(circle at 8% 8%, rgba(181,207,66,.13), transparent 31rem), radial-gradient(circle at 90% 18%, rgba(39,92,72,.08), transparent 29rem), var(--bg); }
+        body::before { opacity: .34; background-size: 72px 72px; }
+        .hero-name { background-image: linear-gradient(110deg, #17372d 12%, #275c48 55%, #77933c 100%); animation: none; }
+        .btn-primary { background: #275c48; box-shadow: 0 10px 24px rgba(39,92,72,.18); border-radius: 999px; }
+        .btn-primary:hover { background: #1c4838; box-shadow: 0 14px 30px rgba(39,92,72,.24); }
+        .btn-outline { border-radius: 999px; background: rgba(255,253,248,.68); }
+        .glass, .skill-card { border-color: rgba(23,55,45,.12); background: rgba(255,253,248,.78); box-shadow: 0 12px 34px rgba(31,53,43,.055); }
+        .project-card { border-color: rgba(23,55,45,.12); background: #fffdf8; box-shadow: 0 16px 40px rgba(31,53,43,.075); }
+        .project-card:hover { border-color: rgba(39,92,72,.34); box-shadow: 0 22px 50px rgba(31,53,43,.12); }
+        .portrait-ring { box-shadow: 0 18px 54px rgba(39,92,72,.16); }
+        .section-shell { border-color: rgba(23,55,45,.12); }
+        .tag { color: #275c48; border-color: rgba(39,92,72,.15); background: rgba(39,92,72,.07); }
+        html:not(.dark) .tag { color: #275c48; border-color: rgba(39,92,72,.15); background: rgba(39,92,72,.07); }
+        #navbar.glass { border-color: rgba(23,55,45,.10); background: rgba(247,245,239,.88); backdrop-filter: blur(18px); }
+        .skill-card:hover { border-color: rgba(39,92,72,.34); }
+        @media (prefers-reduced-motion: reduce) { .hero-name { animation: none; } }
+            .social-link { color: #17372d; border-color: rgba(23,55,45,.13); background: rgba(255,253,248,.84); box-shadow: 0 5px 15px rgba(31,53,43,.045); white-space: nowrap; }
+        .social-link:hover { color: #275c48; background: #fffdf8; box-shadow: 0 9px 20px rgba(31,53,43,.09); }
+        .social-link[aria-label="LinkedIn"] i { color: #0a66c2; }
+        .social-link[aria-label="LeetCode"] i { color: #e6a400; }
+        .social-link[aria-label="YouTube"] i { color: #ff0033; }
+        @media (max-width: 640px) { .social-link { padding: .65rem .85rem; font-size: .8rem; } }
     </style>
 
     <script>
@@ -451,7 +475,7 @@
         */
         (function () {
             const savedTheme = localStorage.getItem("akshay-portfolio-theme");
-            const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const systemPrefersDark = false;
 
             if (savedTheme === "light" || (!savedTheme && !systemPrefersDark)) {
                 document.documentElement.classList.remove("dark");
@@ -569,6 +593,11 @@
                             </a>
                         </div>
 
+                        <div class="mt-6 flex flex-wrap items-center gap-4">
+                            <span class="mono-font text-[10px] uppercase tracking-[0.18em]" style="color: var(--muted);">Find me online</span>
+                            <div class="flex gap-3" id="social-links"></div>
+                        </div>
+
                         <div class="mt-12 flex flex-wrap gap-x-8 gap-y-5">
                             <div>
                                 <p class="display-font text-2xl font-bold">AI / ML</p>
@@ -623,6 +652,32 @@
                     </div>
                 </div>
 
+                <!-- Featured videos -->
+                <section class="reveal mt-16" aria-labelledby="featured-videos-title">
+                    <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <p class="mono-font text-[10px] uppercase tracking-[0.2em] text-cyan">Watch</p>
+                            <h2 id="featured-videos-title" class="display-font mt-2 text-2xl font-bold md:text-3xl">Featured videos</h2>
+                        </div>
+                        <p class="text-sm" style="color: var(--muted);">A couple of things I’ve been building and sharing.</p>
+                    </div>
+                    <div class="grid gap-5 md:grid-cols-2">
+                        <article class="glass overflow-hidden rounded-2xl p-3">
+                            <video class="aspect-video w-full rounded-xl bg-black object-cover" controls preload="metadata" playsinline aria-label="Featured video one">
+                                <source src="videos/video-1.mp4" type="video/mp4" />
+                                Your browser does not support embedded videos.
+                            </video>
+                            <h3 class="display-font px-2 pb-1 pt-4 text-lg font-semibold">Featured video one</h3>
+                        </article>
+                        <article class="glass overflow-hidden rounded-2xl p-3">
+                            <video class="aspect-video w-full rounded-xl bg-black object-cover" controls preload="metadata" playsinline aria-label="Featured video two">
+                                <source src="videos/video-2.mp4" type="video/mp4" />
+                                Your browser does not support embedded videos.
+                            </video>
+                            <h3 class="display-font px-2 pb-1 pt-4 text-lg font-semibold">Featured video two</h3>
+                        </article>
+                    </div>
+                </section>
                 <div class="mt-14 hidden items-end gap-4 lg:flex">
                     <p class="mono-font text-[10px] uppercase tracking-[0.2em]" style="color: var(--muted);">Scroll to discover</p>
                     <div class="scroll-indicator"></div>
@@ -703,28 +758,6 @@
                                     I combine engineering with visual thinking to make products clear, modern, and usable.
                                 </p>
                             </article>
-                        </div>
-
-                        <div class="mt-8 flex flex-wrap gap-3">
-                            <a href="https://github.com/akshayy143" target="_blank" rel="noopener noreferrer"
-                                class="btn-outline inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold">
-                                <i class="fa-brands fa-github mr-2"></i> GitHub
-                            </a>
-
-                            <a href="https://www.linkedin.com/in/akshaykumar143/" target="_blank" rel="noopener noreferrer"
-                                class="btn-outline inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold">
-                                <i class="fa-brands fa-linkedin-in mr-2 text-[#0a66c2]"></i> LinkedIn
-                            </a>
-
-                            <a href="https://leetcode.com/u/akshayiittm143/" target="_blank" rel="noopener noreferrer"
-                                class="btn-outline inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold">
-                                <i class="fa-solid fa-code mr-2 text-yellow-500"></i> LeetCode
-                            </a>
-
-                            <a href="https://x.com/Aakshayy12" target="_blank" rel="noopener noreferrer"
-                                class="btn-outline inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold">
-                                <i class="fa-brands fa-x-twitter mr-2"></i> X / Twitter
-                            </a>
                         </div>
                     </div>
                 </div>
@@ -814,7 +847,6 @@
 
                         <div class="mt-10 space-y-4" id="contact-info"></div>
 
-                        <div class="mt-10 flex gap-3" id="social-links"></div>
                     </div>
 
                     <div class="reveal glass rounded-3xl p-6 shadow-2xl md:p-8">
@@ -999,6 +1031,11 @@
                 icon: "fa-solid fa-code",
                 label: "LeetCode",
                 href: "https://leetcode.com/u/akshayiittm143/"
+            },
+            {
+                icon: "fa-brands fa-youtube",
+                label: "YouTube",
+                href: "https://www.youtube.com/@AkshayyTech"
             }
         ];
 
@@ -1123,13 +1160,13 @@
         function renderSocialLinks(items) {
             return items.map(item => `
                 <a href="${item.href}" target="_blank" rel="noopener noreferrer"
-                    class="glass flex h-11 w-11 items-center justify-center rounded-xl transition hover:-translate-y-1 hover:border-cyan/50 hover:text-cyan"
+                    class="social-link glass inline-flex items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-cyan/50"
                     aria-label="${item.label}" title="${item.label}">
-                    <i class="${item.icon}"></i>
+                    <i class="${item.icon} text-base" aria-hidden="true"></i>
+                    <span>${item.label}</span>
                 </a>
             `).join("");
         }
-
         /* =========================
            THEME
         ========================== */
@@ -1359,3 +1396,6 @@
     </script>
 </body>
 </html>
+
+
+
